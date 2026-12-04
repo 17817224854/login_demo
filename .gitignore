@@ -1,0 +1,9 @@
+# 虚拟环境
+.venv/
+
+# pytest 缓存
+.pytest_cache/
+
+# Python 字节码
+__pycache__/
+*.pyc
