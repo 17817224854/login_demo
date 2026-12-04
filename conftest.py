@@ -1,13 +1,12 @@
+# conftest.py
 import pytest
 
-
-# scope="session"：整个测试会话只创建一次，适合放 base_url、数据库连接这类全局公共数据
+# session 级：测试会话全程不变，基础地址
 @pytest.fixture(scope="session")
 def base_url():
-    return "https://test-api.example.com"
+    return "https://demo-api.example.com"
 
-
-# scope="function"：每条用例执行前新建一次（默认作用域），适合放每条用例独立的 mock 数据
-@pytest.fixture(scope="function")
+# module 级：这个测试模块内复用的 mock token
+@pytest.fixture(scope="module")
 def mock_token():
-    return "mock-token-123456"
+    return "mock_abc_123_token"
